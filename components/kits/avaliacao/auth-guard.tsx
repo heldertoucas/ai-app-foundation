@@ -15,18 +15,32 @@ export function AuthGuard({ children, allowedRole = 'any' }: AuthGuardProps) {
   const router = useRouter();
   const { user, isHydrated } = useSession();
 
+  // M1 Security Guard (C1): block client-only mock auth kit in production builds until server-side cookie auth replaces it
+  const isProdBlocked =
+    process.env.NODE_ENV === 'production' &&
+    process.env.NEXT_PUBLIC_ALLOW_MOCK_EVAL_AUTH !== 'true';
+
   const isAuthorized = React.useMemo(() => {
+    if (isProdBlocked) return false;
     if (!user) return false;
     if (allowedRole === 'any') return true;
     if (user.role === 'admin') return true; // Administrador tem acesso a todas as visões
     return user.role === allowedRole;
-  }, [user, allowedRole]);
+  }, [isProdBlocked, user, allowedRole]);
 
   useEffect(() => {
-    if (isHydrated && !isAuthorized) {
+    if (!isProdBlocked && isHydrated && !isAuthorized) {
       router.replace('/avaliacao-dashboard');
     }
-  }, [isHydrated, isAuthorized, router]);
+  }, [isProdBlocked, isHydrated, isAuthorized, router]);
+
+  if (isProdBlocked) {
+    return (
+      <div className="min-h-[50vh] flex flex-col items-center justify-center gap-2 text-destructive">
+        <p className="text-sm font-medium">Kit de avaliação desativado em produção até implementação de autenticação server-side.</p>
+      </div>
+    );
+  }
 
   // Se ainda não hidratou ou não está autorizado, exibe estado de guarda neutro sem flash de dados
   if (!isHydrated || !isAuthorized) {
