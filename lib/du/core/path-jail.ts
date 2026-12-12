@@ -31,10 +31,24 @@ export function resolveSafeVaultPath(subPath: string, rootDir: string): string {
   const safeRoot = fs.realpathSync(rootDir);
   const resolved = path.resolve(safeRoot, subPath);
 
-  // 4. Verify boundary containment
+  // 4. Verify lexical boundary containment
   const rootWithSep = safeRoot.endsWith(path.sep) ? safeRoot : safeRoot + path.sep;
   if (resolved !== safeRoot && !resolved.startsWith(rootWithSep)) {
     throw new Error(`Security Violation: Path traversal attempt outside root jail (${safeRoot})`);
+  }
+
+  // 5. Verify symlink realpath containment (defends against symlinks inside jail pointing outside)
+  let probe = resolved;
+  while (!fs.existsSync(probe)) {
+    const parent = path.dirname(probe);
+    if (parent === probe) break;
+    probe = parent;
+  }
+  if (fs.existsSync(probe)) {
+    const realTarget = fs.realpathSync(probe);
+    if (realTarget !== safeRoot && !realTarget.startsWith(rootWithSep)) {
+      throw new Error(`Security Violation: Symlink escape attempt outside root jail (${safeRoot})`);
+    }
   }
 
   return resolved;

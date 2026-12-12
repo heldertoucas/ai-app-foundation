@@ -13,8 +13,10 @@ export function sanitizeCsvCell(value: unknown): string {
 
   let str = String(value);
 
-  // Mitigação de Formula Injection: prepend ' se começar por caractere de gatilho de fórmula
-  if (DANGEROUS_PREFIXES.some((prefix) => str.startsWith(prefix))) {
+  // Mitigação de Formula Injection: prepend ' se começar por caractere de gatilho (mesmo após espaços)
+  const isPureNumeric = /^-?\d+(\.\d+)?$/.test(str);
+  const trimmedHead = str.replace(/^[\s\u00a0]+/, '');
+  if (!isPureNumeric && (DANGEROUS_PREFIXES.some((prefix) => str.startsWith(prefix)) || /^[=+\-@]/.test(trimmedHead))) {
     str = `'${str}`;
   }
 

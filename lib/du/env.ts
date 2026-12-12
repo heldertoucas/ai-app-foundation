@@ -11,27 +11,23 @@ let hasLoggedEnvMode = false;
  * Discovers the canonical Development Universe home vault directory if present.
  */
 export function getSafeVaultRoot(): string | null {
-  const candidatePaths = [
-    process.env.DEV_UNIVERSE_HOME,
-    path.resolve(process.cwd(), "../home"),
-    "C:\\Users\\helder.toucas\\Dev\\home",
-  ].filter((p): p is string => Boolean(p));
+  const explicitHome = process.env.DEV_UNIVERSE_HOME?.trim();
+  if (!explicitHome) {
+    return null;
+  }
 
-  for (const candidate of candidatePaths) {
-    try {
-      if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
-        const real = fs.realpathSync(candidate);
-        // Verify typical DU markers (e.g. 00-knowledge, 08-system, or 05-candidates)
-        if (
-          fs.existsSync(path.join(real, "08-system")) ||
-          fs.existsSync(path.join(real, "05-candidates"))
-        ) {
-          return real;
-        }
+  try {
+    if (fs.existsSync(explicitHome) && fs.statSync(explicitHome).isDirectory()) {
+      const real = fs.realpathSync(explicitHome);
+      if (
+        fs.existsSync(path.join(real, "08-system")) ||
+        fs.existsSync(path.join(real, "05-candidates"))
+      ) {
+        return real;
       }
-    } catch {
-      // Continue to next candidate
     }
+  } catch {
+    // Fail closed to fallback fixture mode
   }
 
   return null;

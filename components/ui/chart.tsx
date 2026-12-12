@@ -86,11 +86,14 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
             ([theme, prefix]) =>
               prefix + " [data-chart=" + id + "] {\n" +
               colorConfig
+                .filter(([key]) => /^[\w-]+$/.test(key))
                 .map(([key, itemConfig]) => {
                   const color =
                     itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
                     itemConfig.color
-                  return color ? "  --color-" + key + ": " + color + ";" : null
+                  return color && /^[#\w\s(),.%-]+$/.test(color)
+                    ? "  --color-" + key + ": " + color + ";"
+                    : null
                 })
                 .filter(Boolean)
                 .join("\n") +
