@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bento Operations — Cockpit Operacional Zero-Build</title>
+
+  <link rel="stylesheet" href="../../core/tokens.css">
+  <link rel="stylesheet" href="../../core/vendor/shadcn-html.all.css">
+  <link rel="stylesheet" href="../../core/du-components.css">
+  <link rel="stylesheet" href="../../modules/data-table/data-table.css">
+  <link rel="stylesheet" href="index.css">
+
+  <script src="../../core/du-runtime.js" defer></script>
+  <script src="../../modules/data-table/spreadsheet-grid.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div
+    id="bento-root"
+    class="du-bento-root"
+    data-blueprint="cockpit"
+    data-kit="bento-operations"
+    data-bento-scheme="indigo"
+    data-bento-colors="3"
+    data-bento-ambient="soft"
+    data-bento-symbols="on"
+    data-bento-highlights="visible"
+  >
+    <div class="du-bento-ambient" aria-hidden="true">
+      <div class="du-bento-blob du-bento-blob-1"></div>
+      <div class="du-bento-blob du-bento-blob-2"></div>
+      <div class="du-bento-blob du-bento-blob-3"></div>
+    </div>
+
+    <div class="du-bento-page">
+      <!-- Topbar in Pill -->
+      <header class="du-bento-topbar" data-region="topbar">
+        <div class="du-bento-brand">
+          <span class="du-bento-brand-mark" aria-hidden="true">BO</span>
+          <div>
+            <div class="du-bento-brand-title">Bento Operations</div>
+            <div class="du-bento-brand-sub">Cockpit Operacional</div>
+          </div>
+        </div>
+
+        <nav class="du-bento-nav" aria-label="Vistas operacionais">
+          <button type="button" class="du-bento-nav-btn" data-view="overview" aria-current="page">Painel</button>
+          <button type="button" class="du-bento-nav-btn" data-view="catalog">Catálogo &amp; Ações</button>
+          <button type="button" class="du-bento-nav-btn" data-view="queue">Fila &amp; Mestre-Detalhe</button>
+          <button type="button" class="du-bento-nav-btn" data-view="people">Pessoas &amp; Ficha 360</button>
+          <button type="button" class="du-bento-nav-btn" data-view="forms">Formulário &amp; Comunicações</button>
+          <button type="button" class="du-bento-nav-btn" data-view="data">Dados &amp; Folha de Cálculo</button>
+        </nav>
+
+        <div class="du-bento-utils">
+          <button
+            type="button"
+            id="bento-theme-btn"
+            class="du-bento-icon-btn"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema"
+          >
+            <svg class="du-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="bento-appearance-btn"
+            class="du-bento-icon-btn"
+            aria-label="Aparência e personalização"
+            aria-expanded="false"
+            aria-controls="bento-appearance-popover"
+            title="Aparência"
+          >
+            <svg class="du-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r="1.5"></circle>
+              <circle cx="17.5" cy="10.5" r="1.5"></circle>
+              <circle cx="8.5" cy="7.5" r="1.5"></circle>
+              <circle cx="6.5" cy="12.5" r="1.5"></circle>
+              <path d="M12 2a10 10 0 0 0 0 20c1.66 0 2.5-1.12 2.5-2.5 0-.64-.24-1.22-.64-1.66-.39-.44-.62-1.01-.62-1.64A2.2 2.2 0 0 1 15.44 14H17a5 5 0 0 0 5-5c0-3.87-4.48-7-10-7Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Appearance Popover -->
+      <aside
+        id="bento-appearance-popover"
+        class="du-bento-appearance"
+        role="region"
+        aria-label="Aparência do painel"
+      >
+        <div class="du-bento-row-between">
+          <strong class="du-bento-section-title">Aparência</strong>
+          <button
+            type="button"
+            id="bento-appearance-close"
+            class="bo-btn bo-btn-sm"
+            aria-label="Fechar painel de aparência"
+          >Fechar</button>
+        </div>
+
+        <div>
+          <p class="bo-popover-label">Esquema de cor</p>
+          <div class="du-bento-schemes-grid" role="group" aria-label="Esquema de cor">
+            <button type="button" class="du-bento-scheme-btn" data-scheme="indigo" aria-pressed="true">
+              <span class="bo-swatch" data-bento-scheme="indigo" aria-hidden="true"></span>
+              <span>Índigo</span>
+            </button>
+            <button type="button" class="du-bento-scheme-btn" data-scheme="violet" aria-pressed="false">
+              <span class="bo-swatch" data-bento-scheme="violet" aria-hidden="true"></span>
+              <span>Violeta</span>
+            </button>
+            <button type="button" class="du-bento-scheme-btn" data-scheme="teal" aria-pressed="false">
+              <span class="bo-swatch" data-bento-scheme="teal" aria-hidden="true"></span>
+              <span>Teal</span>
+            </button>
+            <button type="button" class="du-bento-scheme-btn" data-scheme="coral" aria-pressed="false">
+              <span class="bo-swatch" data-bento-scheme="coral" aria-hidden="true"></span>
+              <span>Coral</span>
+            </button>
+            <button type="button" class="du-bento-scheme-btn" data-scheme="graphite" aria-pressed="false">
+              <span class="bo-swatch" data-bento-scheme="graphite" aria-hidden="true"></span>
+              <span>Grafite</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="bo-popover-label">Número de cores</p>
+          <div class="du-bento-seg" role="group" aria-label="Número de cores">
+            <button type="button" class="du-bento-seg-btn" data-colors="1" aria-pressed="false">1 cor</button>
+            <button type="button" class="du-bento-seg-btn" data-colors="2" aria-pressed="false">2 cores</button>
+            <button type="button" class="du-bento-seg-btn" data-colors="3" aria-pressed="true">3 cores</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="bo-popover-label">Fundo ambiental</p>
+          <div class="du-bento-seg" role="group" aria-label="Fundo ambiental">
+            <button type="button" class="du-bento-seg-btn" data-ambient="none" aria-pressed="false">Desligado</button>
+            <button type="button" class="du-bento-seg-btn" data-ambient="soft" aria-pressed="true">Suave</button>
+            <button type="button" class="du-bento-seg-btn" data-ambient="strong" aria-pressed="false">Forte</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="bo-popover-label">Símbolos de estado</p>
+          <div class="du-bento-seg" role="group" aria-label="Símbolos de estado">
+            <button type="button" class="du-bento-seg-btn" data-symbols="on" aria-pressed="true">Visíveis</button>
+            <button type="button" class="du-bento-seg-btn" data-symbols="off" aria-pressed="false">Ocultos</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="bo-popover-label">Cartões de destaque</p>
+          <div class="du-bento-seg" role="group" aria-label="Cartões de destaque">
+            <button type="button" class="du-bento-seg-btn" data-highlights="visible" aria-pressed="true">Mostrar</button>
+            <button type="button" class="du-bento-seg-btn" data-highlights="hidden" aria-pressed="false">Ocultar</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Live Feedback Toast -->
+      <div id="bento-toast" class="du-bento-toast bo-hidden" role="status" aria-live="polite">
+        <span id="bento-toast-msg">Pronto.</span>
+        <button type="button" id="bento-toast-close" class="bo-btn bo-btn-sm">Dispensar</button>
+      </div>
+
+      <!-- Single Main Workspace -->
+      <main id="bento-main" class="bo-stack-md">
+        <div id="bento-page-header" class="du-bento-page-header">
+          <div>
+            <p class="du-bento-subtle">Operações Diárias</p>
+            <h1 class="du-bento-h1">Painel Operacional</h1>
+          </div>
+        </div>
+        <section id="bento-region-summary" data-region="summary" aria-label="Resumo operacional"></section>
+        <section id="bento-region-content" data-region="content" aria-label="Conteúdo operacional"></section>
+      </main>
+    </div>
+
+    <!-- Native Modal Dialog for Queue Resolution / Details -->
+    <dialog id="bento-modal-dialog" class="bo-dialog" aria-labelledby="bento-modal-title">
+      <div class="bo-stack-md">
+        <div class="du-bento-row-between">
+          <h2 id="bento-modal-title" class="du-bento-title">Registar deliberação</h2>
+          <button type="button" id="bento-modal-close" class="bo-btn bo-btn-sm" aria-label="Fechar janela">Fechar</button>
+        </div>
+        <p id="bento-modal-desc" class="du-bento-subtle">Adicione uma nota de despacho para este pedido.</p>
+        <div class="bo-field">
+          <label for="bento-modal-note" class="bo-label">Nota de despacho</label>
+          <textarea id="bento-modal-note" class="bo-textarea" placeholder="Escreva a justificação operacional..."></textarea>
+        </div>
+        <div class="du-bento-row-between">
+          <button type="button" id="bento-modal-cancel" class="bo-btn">Cancelar</button>
+          <button type="button" id="bento-modal-confirm" class="bo-btn bo-btn-primary">Confirmar despacho</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <!-- Offline Seed Data (Zero forbidden domain words, zero :NNNN patterns) -->
+  <script type="application/json" id="bento-seed-data">
+  {
+    "kpiSlides": [
+      {
+        "id": "execucao",
+        "title": "Taxa de Execução",
+        "value": "94%",
+        "delta": "+4,2% face ao mês anterior",
+        "caption": "11 semanas de acompanhamento operacional",
+        "bars": [
+          { "label": "S1", "pct": 74, "detail": "S1 — 74% concluído (118 entregas)" },
+          { "label": "S2", "pct": 78, "detail": "S2 — 78% concluído (126 entregas)" },
+          { "label": "S3", "pct": 81, "detail": "S3 — 81% concluído (132 entregas)" },
+          { "label": "S4", "pct": 79, "detail": "S4 — 79% concluído (129 entregas)" },
+          { "label": "S5", "pct": 85, "detail": "S5 — 85% concluído (140 entregas)" },
+          { "label": "S6", "pct": 88, "detail": "S6 — 88% concluído (146 entregas)" },
+          { "label": "S7", "pct": 86, "detail": "S7 — 86% concluído (142 entregas)" },
+          { "label": "S8", "pct": 90, "detail": "S8 — 90% concluído (151 entregas)" },
+          { "label": "S9", "pct": 91, "detail": "S9 — 91% concluído (154 entregas)" },
+          { "label": "S10", "pct": 93, "detail": "S10 — 93% concluído (158 entregas)" },
+          { "label": "S11", "pct": 94, "detail": "S11 — 94% concluído (162 entregas)" }
+        ]
+      },
+      {
+        "id": "entregas",
+        "title": "Entregas Concluídas",
+        "value": "418",
+        "delta": "+31 esta semana",
+        "caption": "Volume consolidado por semana operacional",
+        "bars": [
+          { "label": "S1", "pct": 58, "detail": "S1 — 29 entregas" },
+          { "label": "S2", "pct": 64, "detail": "S2 — 32 entregas" },
+          { "label": "S3", "pct": 70, "detail": "S3 — 35 entregas" },
+          { "label": "S4", "pct": 66, "detail": "S4 — 33 entregas" },
+          { "label": "S5", "pct": 76, "detail": "S5 — 38 entregas" },
+          { "label": "S6", "pct": 82, "detail": "S6 — 41 entregas" },
+          { "label": "S7", "pct": 80, "detail": "S7 — 40 entregas" },
+          { "label": "S8", "pct": 86, "detail": "S8 — 43 entregas" },
+          { "label": "S9", "pct": 88, "detail": "S9 — 44 entregas" },
+          { "label": "S10", "pct": 92, "detail": "S10 — 46 entregas" },
+          { "label": "S11", "pct": 96, "detail": "S11 — 48 entregas" }
+        ]
+      },
+      {
+        "id": "sla",
+        "title": "SLA Cumprido",
+        "value": "98,4%",
+        "delta": "Dentro do limiar de 48h",
+        "caption": "Conformidade semanal de resposta a pedidos",
+        "bars": [
+          { "label": "S1", "pct": 90, "detail": "S1 — 90% dentro do prazo" },
+          { "label": "S2", "pct": 92, "detail": "S2 — 92% dentro do prazo" },
+          { "label": "S3", "pct": 93, "detail": "S3 — 93% dentro do prazo" },
+          { "label": "S4", "pct": 95, "detail": "S4 — 95% dentro do prazo" },
+          { "label": "S5", "pct": 94, "detail": "S5 — 94% dentro do prazo" },
+          { "label": "S6", "pct": 96, "detail": "S6 — 96% dentro do prazo" },
+          { "label": "S7", "pct": 97, "detail": "S7 — 97% dentro do prazo" },
+          { "label": "S8", "pct": 96, "detail": "S8 — 96% dentro do prazo" },
+          { "label": "S9", "pct": 98, "detail": "S9 — 98% dentro do prazo" },
+          { "label": "S10", "pct": 98, "detail": "S10 — 98% dentro do prazo" },
+          { "label": "S11", "pct": 99, "detail": "S11 — 99% dentro do prazo" }
+        ]
+      }
+    ],
+    "backlog": [
+      { "id": "BK-01", "title": "Validar dossiê de encerramento AC-204", "owner": "Unidade Norte", "urgency": "Alta", "done": false },
+      { "id": "BK-02", "title": "Rever 2 registos potencialmente duplicados", "owner": "Triagem Central", "urgency": "Média", "done": false },
+      { "id": "BK-03", "title": "Confirmar alocação de sala para turno 14h", "owner": "Logística", "urgency": "Normal", "done": false }
+    ],
+    "spotlight": {
+      "code": "AC-204",
+      "title": "Gestão de Fluxos Digitais — Turma B",
+      "room": "Sala Atlântico 03",
+      "accessPin": "PIN 8492",
+      "present": 18,
+      "capacity": 20,
+      "progress": 72,
+      "timeWindow": "09:30 - 12:30"
+    },
+    "schedule": [
+      { "id": "SC-1", "time": "09:30", "title": "Gestão de Fluxos Digitais", "room": "Sala Atlântico 03", "status": "A decorrer" },
+      { "id": "SC-2", "time": "11:00", "title": "Auditoria de Dados Operacionais", "room": "Sala Tejo 01", "status": "Confirmada" },
+      { "id": "SC-3", "time": "14:00", "title": "Automação de Relatórios", "room": "Laboratório 02", "status": "Agendada" },
+      { "id": "SC-4", "time": "16:30", "title": "Ponto de Situação Semanal", "room": "Sala Remota A", "status": "Agendada" }
+    ],
+    "operationalRows": [
+      { "id": "OP-101", "person": "Beatriz Almeida", "initials": "BA", "code": "ENT-1042", "unit": "Unidade Norte", "program": "Gestão de Fluxos Digitais", "status": "Ativo", "progress": 88 },
+      { "id": "OP-102", "person": "Diogo Fernandes", "initials": "DF", "code": "ENT-1089", "unit": "Unidade Centro", "program": "Auditoria de Dados", "status": "Em atenção", "progress": 54 },
+      { "id": "OP-103", "person": "Inês Carvalho", "initials": "IC", "code": "ENT-1114", "unit": "Unidade Sul", "program": "Automação de Relatórios", "status": "Concluído", "progress": 100 },
+      { "id": "OP-104", "person": "Miguel Tavares", "initials": "MT", "code": "ENT-1152", "unit": "Unidade Norte", "program": "Segurança Operacional", "status": "Pendente", "progress": 32 },
+      { "id": "OP-105", "person": "Sofia Mendes", "initials": "SM", "code": "ENT-1198", "unit": "Unidade Centro", "program": "Gestão de Fluxos Digitais", "status": "Ativo", "progress": 76 }
+    ],
+    "catalogPrograms": [
+      {
+        "id": "AC-204",
+        "code": "AC-204",
+        "title": "Gestão de Fluxos Digitais",
+        "status": "Em curso",
+        "unit": "Unidade Norte",
+        "enrolled": 20,
+        "sessionsCount": 6,
+        "completion": 72,
+        "participants": [
+          { "id": "P-01", "name": "Beatriz Almeida", "marks": ["P", "P", "P", "P", "J", "P"] },
+          { "id": "P-02", "name": "Diogo Fernandes", "marks": ["P", "F", "P", "P", "P", "P"] },
+          { "id": "P-03", "name": "Inês Carvalho", "marks": ["P", "P", "P", "P", "P", "P"] },
+          { "id": "P-04", "name": "Miguel Tavares", "marks": ["P", "P", "F", "J", "P", "P"] }
+        ],
+        "sessions": [
+          { "id": "S-1", "date": "2026-11-04", "topic": "Mapeamento de processos e entradas", "summary": "Concluído levantamento inicial de fluxos prioritários com toda a equipa." },
+          { "id": "S-2", "date": "2026-11-06", "topic": "Controlo de qualidade e validações", "summary": "Definidas regras de triagem e critérios mínimos de aceitação." },
+          { "id": "S-3", "date": "2026-11-11", "topic": "Indicadores e painéis de controlo", "summary": "Sessão prática com métricas semanais e alerta de desvios." }
+        ],
+        "dossier": [
+          { "id": "D-1", "label": "Lista de presenças assinada", "state": "Validado" },
+          { "id": "D-2", "label": "Sumários das sessões 1 a 3", "state": "Validado" },
+          { "id": "D-3", "label": "Relatório final de execução", "state": "Por registar" },
+          { "id": "D-4", "label": "Comprovativo de encerramento", "state": "Por registar" }
+        ]
+      },
+      {
+        "id": "AC-209",
+        "code": "AC-209",
+        "title": "Auditoria de Dados Operacionais",
+        "status": "Em curso",
+        "unit": "Unidade Centro",
+        "enrolled": 16,
+        "sessionsCount": 6,
+        "completion": 58,
+        "participants": [
+          { "id": "P-05", "name": "Sofia Mendes", "marks": ["P", "P", "P", "P", "P", "P"] },
+          { "id": "P-06", "name": "Tiago Nogueira", "marks": ["P", "P", "F", "P", "P", "J"] },
+          { "id": "P-07", "name": "Carla Teixeira", "marks": ["P", "P", "P", "J", "P", "P"] }
+        ],
+        "sessions": [
+          { "id": "S-4", "date": "2026-11-05", "topic": "Normalização de registos", "summary": "Padronização de campos obrigatórios e chaves de entidade." },
+          { "id": "S-5", "date": "2026-11-10", "topic": "Deteção de duplicados", "summary": "Regras de correspondência aproximada e fusão segura." }
+        ],
+        "dossier": [
+          { "id": "D-5", "label": "Registo de abertura", "state": "Validado" },
+          { "id": "D-6", "label": "Checklist de conformidade", "state": "Por registar" }
+        ]
+      },
+      {
+        "id": "AC-215",
+        "code": "AC-215",
+        "title": "Automação de Relatórios",
+        "status": "Planeada",
+        "unit": "Unidade Sul",
+        "enrolled": 14,
+        "sessionsCount": 6,
+        "completion": 20,
+        "participants": [
+          { "id": "P-08", "name": "Rui Baptista", "marks": ["P", "P", "P", "J", "P", "P"] },
+          { "id": "P-09", "name": "Helena Costa", "marks": ["P", "F", "P", "P", "P", "P"] }
+        ],
+        "sessions": [
+          { "id": "S-6", "date": "2026-11-18", "topic": "Modelos de exportação CSV", "summary": "Preparação de esquemas de colunas e filtros guardados." }
+        ],
+        "dossier": [
+          { "id": "D-7", "label": "Plano de sessões", "state": "Validado" },
+          { "id": "D-8", "label": "Atas de acompanhamento", "state": "Por registar" }
+        ]
+      },
+      {
+        "id": "AC-218",
+        "code": "AC-218",
+        "title": "Segurança Operacional",
+        "status": "Concluída",
+        "unit": "Unidade Norte",
+        "enrolled": 22,
+        "sessionsCount": 6,
+        "completion": 100,
+        "participants": [
+          { "id": "P-10", "name": "André Pinheiro", "marks": ["P", "P", "P", "P", "P", "P"] },
+          { "id": "P-11", "name": "Mariana Lopes", "marks": ["P", "P", "P", "P", "P", "P"] }
+        ],
+        "sessions": [
+          { "id": "S-7", "date": "2026-10-28", "topic": "Encerramento e revisão final", "summary": "Todos os critérios cumpridos sem ocorrências pendentes." }
+        ],
+        "dossier": [
+          { "id": "D-9", "label": "Dossiê completo arquivado", "state": "Validado" }
+        ]
+      }
+    ],
+    "queueItems": [
+      {
+        "id": "REQ-401",
+        "entity": "Beatriz Almeida",
+        "code": "ENT-1042",
+        "category": "Inscrição Prioritária",
+        "priority": 3,
+        "score": 92,
+        "status": "Por validar",
+        "unit": "Unidade Norte",
+        "submitted": "2026-11-12",
+        "taxId": "248901432",
+        "contact": "912 440 812",
+        "missing": ["Comprovativo de residência", "Assinatura digital"],
+        "diagnostic": "Pedido elegível com prioridade elevada, mas aguarda 2 documentos obrigatórios antes da aprovação final."
+      },
+      {
+        "id": "REQ-402",
+        "entity": "Diogo Fernandes",
+        "code": "ENT-1089",
+        "category": "Transferência de Turno",
+        "priority": 2,
+        "score": 74,
+        "status": "Em análise",
+        "unit": "Unidade Centro",
+        "submitted": "2026-11-11",
+        "taxId": "219334871",
+        "contact": "934 118 205",
+        "missing": ["Autorização da coordenação"],
+        "diagnostic": "Vaga disponível no turno da tarde; falta apenas confirmação de disponibilidade da unidade."
+      },
+      {
+        "id": "REQ-403",
+        "entity": "Inês Carvalho",
+        "code": "ENT-1114",
+        "category": "Emissão de Certificado",
+        "priority": 1,
+        "score": 48,
+        "status": "Pronto",
+        "unit": "Unidade Sul",
+        "submitted": "2026-11-10",
+        "taxId": "267450119",
+        "contact": "962 509 331",
+        "missing": [],
+        "diagnostic": "Todos os requisitos verificados. Pronto para despacho imediato."
+      },
+      {
+        "id": "REQ-404",
+        "entity": "Miguel Tavares",
+        "code": "ENT-1152",
+        "category": "Revisão de Assiduidade",
+        "priority": 3,
+        "score": 88,
+        "status": "Por validar",
+        "unit": "Unidade Norte",
+        "submitted": "2026-11-12",
+        "taxId": "231890544",
+        "contact": "918 773 490",
+        "missing": ["Justificação médica"],
+        "diagnostic": "Ausência registada na sessão 3; justificação enviada em formato ilegível."
+      }
+    ],
+    "people": [
+      {
+        "id": "ENT-1042",
+        "name": "Beatriz Almeida",
+        "initials": "BA",
+        "sector": "Operações Digitais",
+        "unit": "Unidade Norte",
+        "status": "Ativo",
+        "compliance": "Completa",
+        "email": "beatriz.almeida@exemplo.pt",
+        "phone": "912 440 812",
+        "taxId": "248901432",
+        "channel": "Email prioritário",
+        "stageIndex": 3,
+        "timeline": [
+          { "id": "TL-1", "date": "2026-11-12", "kind": "Validação", "text": "Dossiê verificado pela equipa central." },
+          { "id": "TL-2", "date": "2026-11-10", "kind": "Comunicação", "text": "Enviada convocatória para sessão AC-204." },
+          { "id": "TL-3", "date": "2026-11-08", "kind": "Edição", "text": "Atualizada unidade operacional para Unidade Norte." }
+        ]
+      },
+      {
+        "id": "ENT-1089",
+        "name": "Diogo Fernandes",
+        "initials": "DF",
+        "sector": "Qualidade",
+        "unit": "Unidade Centro",
+        "status": "Em atenção",
+        "compliance": "Em falta",
+        "email": "diogo.fernandes@exemplo.pt",
+        "phone": "934 118 205",
+        "taxId": "219334871",
+        "channel": "SMS e Email",
+        "stageIndex": 2,
+        "timeline": [
+          { "id": "TL-4", "date": "2026-11-11", "kind": "Edição", "text": "Submetido pedido de transferência de turno." },
+          { "id": "TL-5", "date": "2026-11-07", "kind": "Comunicação", "text": "Notificação automática de documento pendente." }
+        ]
+      },
+      {
+        "id": "ENT-1114",
+        "name": "Inês Carvalho",
+        "initials": "IC",
+        "sector": "Automação",
+        "unit": "Unidade Sul",
+        "status": "Concluído",
+        "compliance": "Completa",
+        "email": "ines.carvalho@exemplo.pt",
+        "phone": "962 509 331",
+        "taxId": "267450119",
+        "channel": "Email prioritário",
+        "stageIndex": 4,
+        "timeline": [
+          { "id": "TL-6", "date": "2026-11-10", "kind": "Validação", "text": "Conclusão homologada com 100% de assiduidade." }
+        ]
+      },
+      {
+        "id": "ENT-1152",
+        "name": "Miguel Tavares",
+        "initials": "MT",
+        "sector": "Segurança",
+        "unit": "Unidade Norte",
+        "status": "Pendente",
+        "compliance": "Em falta",
+        "email": "miguel.tavares@exemplo.pt",
+        "phone": "918 773 490",
+        "taxId": "231890544",
+        "channel": "Telefone",
+        "stageIndex": 1,
+        "timeline": [
+          { "id": "TL-7", "date": "2026-11-12", "kind": "Edição", "text": "Registo inicial criado via importação." }
+        ]
+      }
+    ],
+    "duplicatePair": {
+      "left": { "id": "ENT-1089", "name": "Diogo Fernandes", "email": "diogo.fernandes@exemplo.pt", "unit": "Unidade Centro", "updated": "2026-11-11" },
+      "right": { "id": "ENT-1904", "name": "Diogo M. Fernandes", "email": "diogo.fernandes@exemplo.pt", "unit": "Unidade Centro", "updated": "2026-11-02" }
+    },
+    "templates": [
+      {
+        "id": "TPL-1",
+        "name": "Convocatória de Sessão",
+        "trigger": "48h antes do início",
+        "channel": "Email",
+        "subject": "Confirmação de sessão: {acao}",
+        "body": "Olá {nome},\n\nConfirmamos a sua participação em {acao}, agendada para {data} em {local}.\nEm caso de impedimento, responda a esta mensagem até 24h antes.\n\nEquipa de Operações"
+      },
+      {
+        "id": "TPL-2",
+        "name": "Pedido de Documentação em Falta",
+        "trigger": "Quando faltam anexos há > 3 dias",
+        "channel": "Email + SMS",
+        "subject": "Documentação pendente para {acao}",
+        "body": "Olá {nome},\n\nO seu processo em {acao} aguarda documentação complementar para conclusão antes de {data}.\nPor favor regularize através do portal ou junto de {local}.\n\nEquipa de Operações"
+      },
+      {
+        "id": "TPL-3",
+        "name": "Encerramento e Certificado",
+        "trigger": "Após validação do dossiê",
+        "channel": "Email",
+        "subject": "Conclusão confirmada: {acao}",
+        "body": "Olá {nome},\n\nA sua participação em {acao} foi concluída com sucesso em {data}.\nO comprovativo encontra-se disponível para recolha em {local}.\n\nEquipa de Operações"
+      }
+    ],
+    "stagingGroups": [
+      {
+        "id": "STG-1",
+        "anchor": "NIF inválido ou incompleto",
+        "count": 3,
+        "severity": "Crítico",
+        "items": [
+          { "id": "ROW-12", "name": "João N. Pereira", "detail": "Campo NIF com 7 dígitos (esperado 9)" },
+          { "id": "ROW-19", "name": "Rita S. Marques", "detail": "Campo NIF vazio na folha de origem" },
+          { "id": "ROW-27", "name": "Vasco Monteiro", "detail": "Caracteres não numéricos detetados" }
+        ]
+      },
+      {
+        "id": "STG-2",
+        "anchor": "Email duplicado no lote",
+        "count": 2,
+        "severity": "Atenção",
+        "items": [
+          { "id": "ROW-31", "name": "Diogo M. Fernandes", "detail": "Coincide com entidade ENT-1089" },
+          { "id": "ROW-44", "name": "Carla Teixeira", "detail": "Duplicado na linha 44 do ficheiro CSV" }
+        ]
+      },
+      {
+        "id": "STG-3",
+        "anchor": "Unidade não mapeada",
+        "count": 2,
+        "severity": "Aviso",
+        "items": [
+          { "id": "ROW-51", "name": "Nuno Ribeiro", "detail": "Valor 'Polo Oeste' sem correspondência ativa" },
+          { "id": "ROW-58", "name": "Patrícia Gomes", "detail": "Valor 'Delegação B' requer mapeamento" }
+        ]
+      }
+    ],
+    "domains": [
+      {
+        "id": "participantes",
+        "label": "Participantes",
+        "count": 6,
+        "subtitle": "Entidades ativas",
+        "columns": [
+          { "id": "entity", "label": "Entidade", "type": "entity", "width": 200, "pinned": true },
+          { "id": "code", "label": "Código", "type": "text", "width": 120, "readOnly": true },
+          { "id": "unit", "label": "Unidade", "type": "text", "width": 150 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 130 },
+          { "id": "taxId", "label": "Identificador Fiscal", "type": "text", "width": 160, "sensitive": true },
+          { "id": "score", "label": "Assiduidade %", "type": "number", "width": 130 }
+        ],
+        "rows": [
+          { "id": "r1", "entity": "Beatriz Almeida", "code": "ENT-1042", "unit": "Unidade Norte", "status": "Ativo", "taxId": "248901432", "score": 96 },
+          { "id": "r2", "entity": "Diogo Fernandes", "code": "ENT-1089", "unit": "Unidade Centro", "status": "Em atenção", "taxId": "219334871", "score": 78 },
+          { "id": "r3", "entity": "Inês Carvalho", "code": "ENT-1114", "unit": "Unidade Sul", "status": "Concluído", "taxId": "267450119", "score": 100 },
+          { "id": "r4", "entity": "Miguel Tavares", "code": "ENT-1152", "unit": "Unidade Norte", "status": "Pendente", "taxId": "231890544", "score": 64 },
+          { "id": "r5", "entity": "Sofia Mendes", "code": "ENT-1198", "unit": "Unidade Centro", "status": "Ativo", "taxId": "254109883", "score": 91 },
+          { "id": "r6", "entity": "Tiago Nogueira", "code": "ENT-1210", "unit": "Unidade Sul", "status": "Ativo", "taxId": "271440219", "score": 85 }
+        ]
+      },
+      {
+        "id": "acoes",
+        "label": "Ações",
+        "count": 4,
+        "subtitle": "Programas e turmas",
+        "columns": [
+          { "id": "title", "label": "Ação", "type": "entity", "width": 220, "pinned": true },
+          { "id": "code", "label": "Código", "type": "text", "width": 110, "readOnly": true },
+          { "id": "unit", "label": "Unidade", "type": "text", "width": 150 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 130 },
+          { "id": "enrolled", "label": "Inscritos", "type": "number", "width": 110 }
+        ],
+        "rows": [
+          { "id": "a1", "title": "Gestão de Fluxos Digitais", "code": "AC-204", "unit": "Unidade Norte", "status": "Em curso", "enrolled": 20 },
+          { "id": "a2", "title": "Auditoria de Dados Operacionais", "code": "AC-209", "unit": "Unidade Centro", "status": "Em curso", "enrolled": 16 },
+          { "id": "a3", "title": "Automação de Relatórios", "code": "AC-215", "unit": "Unidade Sul", "status": "Planeada", "enrolled": 14 },
+          { "id": "a4", "title": "Segurança Operacional", "code": "AC-218", "unit": "Unidade Norte", "status": "Concluída", "enrolled": 22 }
+        ]
+      },
+      {
+        "id": "sessoes",
+        "label": "Sessões",
+        "count": 4,
+        "subtitle": "Agenda ativa",
+        "columns": [
+          { "id": "topic", "label": "Sessão", "type": "entity", "width": 220, "pinned": true },
+          { "id": "date", "label": "Data", "type": "date", "width": 130 },
+          { "id": "room", "label": "Sala", "type": "text", "width": 150 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 130 }
+        ],
+        "rows": [
+          { "id": "s1", "topic": "Mapeamento de processos", "date": "2026-11-04", "room": "Sala Atlântico 03", "status": "Concluída" },
+          { "id": "s2", "topic": "Controlo de qualidade", "date": "2026-11-06", "room": "Sala Tejo 01", "status": "Concluída" },
+          { "id": "s3", "topic": "Indicadores e painéis", "date": "2026-11-11", "room": "Laboratório 02", "status": "A decorrer" },
+          { "id": "s4", "topic": "Exportação CSV e filtros", "date": "2026-11-18", "room": "Sala Remota A", "status": "Agendada" }
+        ]
+      },
+      {
+        "id": "pedidos",
+        "label": "Pedidos",
+        "count": 4,
+        "subtitle": "Fila de triagem",
+        "columns": [
+          { "id": "entity", "label": "Requerente", "type": "entity", "width": 190, "pinned": true },
+          { "id": "id", "label": "Referência", "type": "text", "width": 120, "readOnly": true },
+          { "id": "category", "label": "Tipo", "type": "text", "width": 180 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 130 },
+          { "id": "score", "label": "Prioridade", "type": "number", "width": 110 }
+        ],
+        "rows": [
+          { "id": "REQ-401", "entity": "Beatriz Almeida", "category": "Inscrição Prioritária", "status": "Por validar", "score": 92 },
+          { "id": "REQ-402", "entity": "Diogo Fernandes", "category": "Transferência de Turno", "status": "Em análise", "score": 74 },
+          { "id": "REQ-403", "entity": "Inês Carvalho", "category": "Emissão de Certificado", "status": "Pronto", "score": 48 },
+          { "id": "REQ-404", "entity": "Miguel Tavares", "category": "Revisão de Assiduidade", "status": "Por validar", "score": 88 }
+        ]
+      },
+      {
+        "id": "comunicacoes",
+        "label": "Comunicações",
+        "count": 3,
+        "subtitle": "Modelos e envios",
+        "columns": [
+          { "id": "name", "label": "Modelo", "type": "entity", "width": 220, "pinned": true },
+          { "id": "channel", "label": "Canal", "type": "text", "width": 130 },
+          { "id": "trigger", "label": "Regra de disparo", "type": "text", "width": 210 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 120 }
+        ],
+        "rows": [
+          { "id": "c1", "name": "Convocatória de Sessão", "channel": "Email", "trigger": "48h antes do início", "status": "Ativo" },
+          { "id": "c2", "name": "Documentação em Falta", "channel": "Email + SMS", "trigger": "Anexos em falta > 3 dias", "status": "Ativo" },
+          { "id": "c3", "name": "Encerramento e Certificado", "channel": "Email", "trigger": "Após validação do dossiê", "status": "Ativo" }
+        ]
+      },
+      {
+        "id": "unidades",
+        "label": "Unidades",
+        "count": 3,
+        "subtitle": "Centros operacionais",
+        "columns": [
+          { "id": "name", "label": "Unidade", "type": "entity", "width": 190, "pinned": true },
+          { "id": "city", "label": "Localização", "type": "text", "width": 150 },
+          { "id": "rooms", "label": "Salas", "type": "number", "width": 100 },
+          { "id": "status", "label": "Estado", "type": "status", "width": 130 }
+        ],
+        "rows": [
+          { "id": "u1", "name": "Unidade Norte", "city": "Porto", "rooms": 6, "status": "Operacional" },
+          { "id": "u2", "name": "Unidade Centro", "city": "Coimbra", "rooms": 4, "status": "Operacional" },
+          { "id": "u3", "name": "Unidade Sul", "city": "Faro", "rooms": 5, "status": "Operacional" }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>
