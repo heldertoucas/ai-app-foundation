@@ -474,6 +474,44 @@ export function Example({ initialData }: any) {
 }`,
     mockData: mocks.mockMatrixClientViewData,
   },
+  {
+    id: "spreadsheet-data-grid",
+    name: "SpreadsheetGrid",
+    exportName: "SpreadsheetGrid",
+    category: "matrix",
+    categoryLabel: "Matrix & Heatmaps",
+    description:
+      "Base-26 spreadsheet data grid with formula bar (fx), multi-sort (Shift+Click), filter builder, sensitive data masking, CSSOM column resizing, and batch save/discard confirmation.",
+    minHeight: 380,
+    isLazy: true,
+    requirements: {
+      shadcnCommand: "npx shadcn@latest add button input badge",
+      peerDependencies: ["@phosphor-icons/react", "clsx", "tailwind-merge"],
+      importPath: 'import { SpreadsheetGrid } from "@/components/dashboard/matrix";',
+    },
+    props: [
+      { name: "title", type: "string", description: "Grid heading displayed in the toolbar", required: true },
+      { name: "domainLabel", type: "string", default: "Domínio Operacional", description: "Subtitle label above the grid title" },
+      { name: "storageKey", type: "string", default: "du-spreadsheet-prefs-v1", description: "LocalStorage key for saved views" },
+      { name: "columns", type: "SpreadsheetColumnDef[]", description: "Column definitions with base-26 labels, pinned, readOnly, and sensitive flags", required: true },
+      { name: "initialRows", type: "SpreadsheetRowData[]", description: "Initial tabular rows keyed by id", required: true },
+      { name: "onCommitBatch", type: "(changes: Record<string, string | number>) => void", description: "Callback invoked when pending cell edits are confirmed" },
+      { name: "onRevealSensitiveChange", type: "(revealed: boolean) => void", description: "Callback invoked when sensitive column visibility is toggled" },
+    ],
+    snippet: `import { SpreadsheetGrid } from "@/components/dashboard/matrix";
+
+export function Example() {
+  return (
+    <SpreadsheetGrid
+      title="Registos Operacionais"
+      domainLabel="Catálogo de Dados"
+      columns={columns}
+      initialRows={rows}
+    />
+  );
+}`,
+    mockData: mocks.mockSpreadsheetGridData,
+  },
 
   // ==========================================
   // Category 4: Workflow & Lifecycle

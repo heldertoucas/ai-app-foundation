@@ -1,7 +1,17 @@
 {
   "id": "data-table",
-  "version": "1.0.0",
+  "name": "data-table",
+  "version": "2.0.0",
   "stack": "html",
   "entry": "datatable-fetch.js",
-  "description": "Zero-dependency dynamic JSON/REST loader for shadcn-html tables with client-side pagination, search debounce, and error states"
+  "files": [
+    "datatable-fetch.js",
+    "spreadsheet-grid.js",
+    "data-table.css"
+  ],
+  "exports": [
+    "DuDataTable",
+    "DuSpreadsheetGrid"
+  ],
+  "description": "Zero-dependency HTML data table suite: DuDataTable (v1 REST/JSON loader) and DuSpreadsheetGrid (v2 base-26 spreadsheet grid with formula bar, multi-sort, filter builder, CSSOM resizing, CSV sanitization, and batch save/discard)."
 }

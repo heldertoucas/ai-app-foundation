@@ -121,6 +121,17 @@ const DynamicCapabilityMatrixHeatmap = dynamic(
   }
 );
 
+const DynamicSpreadsheetGrid = dynamic(
+  () =>
+    import("@/components/dashboard/matrix").then((m) => m.SpreadsheetGrid),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-96 animate-pulse rounded-bento bg-bento-muted" />
+    ),
+  }
+);
+
 // Interactive preview wrappers
 function StatusFilterChipsPreview({ mockData }: { mockData: any }) {
   const [selected, setSelected] = React.useState<any>(mockData.selected);
@@ -230,6 +241,15 @@ export function ComponentPreviewRenderer({ item }: { item: ComponentItem }) {
         <div className="scale-90 origin-top overflow-hidden max-h-[400px]">
           <MatrixClientView initialData={item.mockData.initialData} />
         </div>
+      );
+    case "spreadsheet-data-grid":
+      return (
+        <DynamicSpreadsheetGrid
+          title={item.mockData.title}
+          domainLabel={item.mockData.domainLabel}
+          columns={item.mockData.columns}
+          initialRows={item.mockData.initialRows}
+        />
       );
 
     // Workflow

@@ -1,5 +1,9 @@
 import type { MatrixRow } from "@/components/dashboard/matrix/capability-matrix-heatmap";
 import type { DataTableColumn } from "@/components/dashboard/matrix/data-table";
+import type {
+  SpreadsheetColumnDef,
+  SpreadsheetRowData,
+} from "@/components/dashboard/spreadsheet-grid";
 import { mockComplianceData } from "./metrics.mock";
 
 export const mockMatrixTargets = [
@@ -86,4 +90,59 @@ export const mockAuditColumns: DataTableColumn<MockAuditItem>[] = [
 
 export const mockMatrixClientViewData = {
   initialData: mockComplianceData,
+};
+
+export const mockSpreadsheetColumns: SpreadsheetColumnDef[] = [
+  { id: "entity", label: "Entidade", type: "entity", width: 210, pinned: true },
+  { id: "status", label: "Estado", type: "status", width: 140 },
+  { id: "unit", label: "Unidade", type: "text", width: 160 },
+  { id: "score", label: "Pontuação", type: "number", width: 120 },
+  { id: "updatedAt", label: "Atualização", type: "date", width: 140, readOnly: true },
+  { id: "taxCode", label: "Referência Fiscal", type: "text", width: 160, sensitive: true },
+];
+
+export const mockSpreadsheetRows: SpreadsheetRowData[] = [
+  {
+    id: "row-1",
+    entity: "Unidade Norte",
+    status: "Ativo",
+    unit: "Operações Centrais",
+    score: 94,
+    updatedAt: "2026-11-20",
+    taxCode: "PT501992811",
+  },
+  {
+    id: "row-2",
+    entity: "Unidade Sul",
+    status: "Em revisão",
+    unit: "Logística Regional",
+    score: 82,
+    updatedAt: "2026-11-21",
+    taxCode: "PT508441209",
+  },
+  {
+    id: "row-3",
+    entity: "Unidade Centro",
+    status: "Ativo",
+    unit: "Atendimento Geral",
+    score: 98,
+    updatedAt: "2026-11-22",
+    taxCode: "PT503118744",
+  },
+  {
+    id: "row-4",
+    entity: "Unidade Atlântico",
+    status: "Pendente",
+    unit: "Arquivo Digital",
+    score: "",
+    updatedAt: "2026-11-23",
+    taxCode: "PT509773501",
+  },
+];
+
+export const mockSpreadsheetGridData = {
+  title: "Registos Operacionais",
+  domainLabel: "Catálogo de Dados",
+  columns: mockSpreadsheetColumns,
+  initialRows: mockSpreadsheetRows,
 };

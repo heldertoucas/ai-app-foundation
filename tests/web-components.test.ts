@@ -29,4 +29,14 @@ describe("Web & Marketing Component System", () => {
       expect(comp.props.length).toBeGreaterThan(0);
     }
   });
+
+  it("registers spreadsheet-data-grid as a lazy matrix component with neutral mock data", () => {
+    const grid = COMPONENT_REGISTRY.find((c) => c.id === "spreadsheet-data-grid");
+    expect(grid).toBeDefined();
+    expect(grid?.category).toBe("matrix");
+    expect(grid?.exportName).toBe("SpreadsheetGrid");
+    expect(grid?.isLazy).toBe(true);
+    expect(grid?.mockData?.columns?.length).toBeGreaterThanOrEqual(4);
+    expect(grid?.mockData?.initialRows?.length).toBeGreaterThanOrEqual(3);
+  });
 });
