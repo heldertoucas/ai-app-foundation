@@ -12,7 +12,7 @@ Ver o estado operacional e agir num único ecrã focado, sem dispersão de naveg
 - O objetivo é apresentação pública institucional (usar **Website**).
 
 ## Regiões
-- `topbar` (obrigatória): 3.5rem; identidade, estado global e seletor de tema.
+- `topbar` (obrigatória): 3.5rem; identidade, estado global, navegação multi-vista em pílula (opcional) e seletor de tema.
 - `summary` (obrigatória): 3 a 4 KPIs em linha (1 ou 2 colunas em telemóvel).
 - `content` (obrigatória): área principal de trabalho (1 coluna em telemóvel).
 - `actions` (opcional): coluna lateral de ações rápidas (em telemóvel passa para depois do conteúdo).
@@ -39,6 +39,7 @@ Ver o estado operacional e agir num único ecrã focado, sem dispersão de naveg
 ## Kits
 - `cockpit-starter` (HTML)
 - `avaliacao` (HTML + React)
+- `bento-operations` (HTML + React, navegação multi-vista em pílula na `topbar`)
 
 ## Mockups
 - `public/blueprints/cockpit/mockups/overview.png`

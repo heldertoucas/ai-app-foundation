@@ -35,7 +35,7 @@ const html = S.html.map((h) => {
 
 const routeFile = (route) => {
   const r = route === '/' ? '' : route;
-  const groups = route.startsWith('/dashboard') ? ['(dashboard)'] : route.startsWith('/avaliacao') ? ['(cockpit)', '(site)'] : route.startsWith('/futuro') ? ['(brand)', '(site)'] : ['(site)'];
+  const groups = route.startsWith('/dashboard') ? ['(dashboard)'] : (route.startsWith('/avaliacao') || route.startsWith('/bento-operations')) ? ['(cockpit)', '(site)'] : route.startsWith('/futuro') ? ['(brand)', '(site)'] : ['(site)'];
   const candidates = groups.map((g) => `app/${g}${r}/page.tsx`);
   return candidates.find((c) => S.react.some((x) => x.file === c)) || candidates[0];
 };

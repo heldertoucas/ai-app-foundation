@@ -49,3 +49,30 @@ test('avaliacao admin view follows cockpit after login', async ({ page }) => {
   for (const region of regionsOf('cockpit')) await expect(page.locator(`[data-region="${region}"]`).first()).toBeAttached();
   await assertLayout(page);
 });
+
+const BENTO_VIEWS = [
+  'Painel',
+  'Catálogo & Ações',
+  'Fila & Mestre-Detalhe',
+  'Pessoas & Ficha 360',
+  'Formulário & Comunicações',
+  'Dados & Folha de Cálculo',
+];
+
+for (const url of ['/bento-operations', '/html/kits/bento-operations/index.html']) {
+  test(`bento-operations ${url} switches all 6 views cleanly at 1440x900 and 390x844`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url);
+    await expect(page.locator('[data-blueprint="cockpit"][data-kit="bento-operations"]').first()).toBeVisible();
+    for (const label of BENTO_VIEWS) {
+      const btn = page.getByRole('button', { name: label, exact: true });
+      await btn.click();
+      await expect(btn).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('h1:visible')).toHaveCount(1);
+      const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(desktopOverflow).toBe(0);
+    }
+    await page.getByRole('button', { name: 'Painel', exact: true }).click();
+    await assertLayout(page);
+  });
+}

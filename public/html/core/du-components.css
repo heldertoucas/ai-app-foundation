@@ -1443,24 +1443,27 @@
 .du-bento-card-primary {
   background-color: var(--bento-p);
   color: var(--bento-p-fg);
-  --bento-subtle: var(--bento-p-soft);
+  --bento-subtle: var(--bento-p-fg);
 }
 .du-bento-card-ink {
   background-color: var(--bento-ink);
   color: var(--bento-ink-fg);
-  --bento-subtle: var(--bento-pill);
+  --bento-subtle: var(--bento-ink-fg);
 }
 .du-bento-card-attention {
   background-color: var(--bento-s-soft);
   color: var(--bento-s-ink);
+  --bento-subtle: var(--bento-s-ink);
 }
 .du-bento-card-soft {
   background-color: var(--bento-p-soft);
   color: var(--bento-p-ink);
+  --bento-subtle: var(--bento-p-ink);
 }
 .du-bento-spotlight-tile {
   background-color: var(--bento-p-tile);
   color: var(--bento-p-tile-fg);
+  --bento-subtle: var(--bento-p-tile-fg);
   border-radius: 0.875rem;
   padding: 0.75rem;
   display: flex;

@@ -115,6 +115,9 @@ async function run() {
   // 19. Zero-Build Canónico HTML App
   await capture(page, 'http://localhost:4300/blueprints/dashboard/mockups/reference.html', 'html-app-template.png');
 
+  // 20. Bento Operations Cockpit
+  await capture(page, 'http://localhost:4300/bento-operations', 'bento-operations.png');
+
   await browser.close();
   console.log('ALL SCREENSHOTS CAPTURED!');
 }

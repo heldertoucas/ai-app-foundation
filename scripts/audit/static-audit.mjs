@@ -97,6 +97,8 @@ const layerOf = (f) => {
   if (f.startsWith('components/dashboard/')) return 'dashboard';
   if (f.startsWith('components/avaliacao-dashboard/') || f.startsWith('components/kits/avaliacao/')) return 'kit:avaliacao';
   if (f.startsWith('components/futuro-digital/') || f.startsWith('components/kits/futuro-digital/')) return 'kit:futuro-digital';
+  const kitMatch = f.match(/^components\/kits\/([^/]+)\//);
+  if (kitMatch) return `kit:${kitMatch[1]}`;
   if (f.startsWith('components/')) return 'shell';
   return 'route';
 };
@@ -108,6 +110,7 @@ const FORBIDDEN = {
   shell: [/^@\/components\/(dashboard|avaliacao|futuro|kits)/, /^@\/app/],
   'kit:avaliacao': [/^@\/components\/(kits\/)?futuro/, /^@\/app/],
   'kit:futuro-digital': [/^@\/components\/(kits\/)?avaliacao/, /^@\/app/],
+  'kit:bento-operations': [/^@\/components\/(kits\/)?(avaliacao|futuro)/, /^@\/app/],
   route: [],
 };
 const react = reactFiles.map((f) => {

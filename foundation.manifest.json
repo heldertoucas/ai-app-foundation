@@ -177,6 +177,27 @@
       ]
     },
     {
+      "id": "bento-operations",
+      "name": "Bento Operations",
+      "blueprint": "cockpit",
+      "starter": false,
+      "parity": "full",
+      "html": {
+        "entries": [
+          "public/html/kits/bento-operations/index.html"
+        ]
+      },
+      "react": {
+        "routes": [
+          "/bento-operations"
+        ],
+        "entries": [
+          "app/(cockpit)/bento-operations/page.tsx"
+        ]
+      },
+      "differences": []
+    },
+    {
       "id": "website-starter",
       "name": "Website Starter",
       "blueprint": "website",
