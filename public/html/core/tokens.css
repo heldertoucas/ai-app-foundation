@@ -55,6 +55,41 @@
   /* Fonts */
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --bento-bg: #eef0f4;
+  --bento-ink: #16181f;
+  --bento-ink-fg: #ffffff;
+  --bento-card: #ffffff;
+  --bento-card-translucent: rgba(255, 255, 255, 0.76);
+  --bento-topbar-bg: rgba(255, 255, 255, 0.9);
+  --bento-muted: #f5f6f9;
+  --bento-pill: #e6e8ee;
+  --bento-border: #d5d8e1;
+  --bento-grid-line: #eef0f4;
+  --bento-subtle: #585e6e;
+  --bento-label: #3d4250;
+  --bento-p: #3f5be0;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #e4e9fc;
+  --bento-p-clear: #8fa1f2;
+  --bento-p-ink: #22337f;
+  --bento-p-dark: #1b2866;
+  --bento-p-tile: #283da8;
+  --bento-p-tile-fg: #ffffff;
+  --bento-s: #f5b83d;
+  --bento-s-fg: #16181f;
+  --bento-s-soft: #fdefd0;
+  --bento-s-ink: #5c3d00;
+  --bento-t: #2cc4b0;
+  --bento-t-fg: #16181f;
+  --bento-t-soft: #d9f7f3;
+  --bento-danger-pastel: #fde2e7;
+  --bento-danger-ink: #7a1d32;
+  --bento-backdrop: rgba(22, 24, 31, 0.38);
+  --bento-shadow: 0 8px 24px rgba(22, 24, 31, 0.07);
+  --bento-shadow-lg: 0 18px 50px rgba(22, 24, 31, 0.22);
+  --bento-radius: 1.375rem;
+  --bento-radius-md: 1rem;
+  --bento-radius-sm: 0.75rem;
 }
 
 .dark {
@@ -94,6 +129,41 @@
   --chart-3: oklch(0.72 0.16 40);
   --chart-4: oklch(0.68 0.17 300);
   --chart-5: oklch(0.65 0.13 85);
+  --bento-bg: #11131a;
+  --bento-ink: #f5f6f9;
+  --bento-ink-fg: #16181f;
+  --bento-card: #1a1d27;
+  --bento-card-translucent: rgba(26, 29, 39, 0.82);
+  --bento-topbar-bg: rgba(26, 29, 39, 0.9);
+  --bento-muted: #232734;
+  --bento-pill: #2d3242;
+  --bento-border: #383e52;
+  --bento-grid-line: #252936;
+  --bento-subtle: #9ca3b5;
+  --bento-label: #c5cad8;
+  --bento-p: #3b55d9;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #232c5c;
+  --bento-p-clear: #7b90f5;
+  --bento-p-ink: #e0e7ff;
+  --bento-p-dark: #192147;
+  --bento-p-tile: #1e2b63;
+  --bento-p-tile-fg: #ffffff;
+  --bento-s: #f5b83d;
+  --bento-s-fg: #16181f;
+  --bento-s-soft: #423210;
+  --bento-s-ink: #fde68a;
+  --bento-t: #2cc4b0;
+  --bento-t-fg: #16181f;
+  --bento-t-soft: #133e38;
+  --bento-danger-pastel: #471824;
+  --bento-danger-ink: #fecdd3;
+  --bento-backdrop: rgba(0, 0, 0, 0.62);
+  --bento-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --bento-shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --bento-radius: 1.375rem;
+  --bento-radius-md: 1rem;
+  --bento-radius-sm: 0.75rem;
 }
 
 /* Base Body Application */
@@ -208,4 +278,125 @@ body.projection-mode .ui-card {
 body.projection-mode .ui-badge {
   font-size: 1.125rem;
   padding: 0.4rem 1rem;
+}
+
+/* Mondly / Bento UI Schemes & Color Modes */
+[data-bento-scheme="indigo"] {
+  --bento-p: #3f5be0;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #e4e9fc;
+  --bento-p-clear: #8fa1f2;
+  --bento-p-ink: #22337f;
+  --bento-p-dark: #1b2866;
+  --bento-p-tile: #283da8;
+  --bento-s: #f5b83d;
+  --bento-t: #2cc4b0;
+}
+[data-bento-scheme="violet"] {
+  --bento-p: #6a3de8;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #ece5fc;
+  --bento-p-clear: #a78bfa;
+  --bento-p-ink: #3b1c8c;
+  --bento-p-dark: #2c1469;
+  --bento-p-tile: #4622ab;
+  --bento-s: #ffb86b;
+  --bento-t: #5ad1c4;
+}
+[data-bento-scheme="teal"] {
+  --bento-p: #0f766e;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #dbf2f0;
+  --bento-p-clear: #5eead4;
+  --bento-p-ink: #094742;
+  --bento-p-dark: #063330;
+  --bento-p-tile: #0a524c;
+  --bento-s: #f4a259;
+  --bento-t: #8fa8f5;
+}
+[data-bento-scheme="coral"] {
+  --bento-p: #c2410c;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #fae4db;
+  --bento-p-clear: #fb923c;
+  --bento-p-ink: #6e2305;
+  --bento-p-dark: #521a04;
+  --bento-p-tile: #8a2c06;
+  --bento-s: #f6c453;
+  --bento-t: #7fb7e8;
+}
+[data-bento-scheme="graphite"] {
+  --bento-p: #22252e;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #e1e3e8;
+  --bento-p-clear: #7a808f;
+  --bento-p-ink: #16181f;
+  --bento-p-dark: #111318;
+  --bento-p-tile: #323745;
+  --bento-s: #f2c14e;
+  --bento-t: #8dbbe3;
+}
+
+.dark[data-bento-scheme="indigo"], .dark [data-bento-scheme="indigo"] {
+  --bento-p: #3b55d9;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #232c5c;
+  --bento-p-clear: #7b90f5;
+  --bento-p-ink: #e0e7ff;
+  --bento-p-dark: #192147;
+  --bento-p-tile: #1e2b63;
+}
+.dark[data-bento-scheme="violet"], .dark [data-bento-scheme="violet"] {
+  --bento-p: #6135db;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #2d1f59;
+  --bento-p-clear: #a78bfa;
+  --bento-p-ink: #ede9fe;
+  --bento-p-dark: #1f1442;
+  --bento-p-tile: #3a1c8c;
+}
+.dark[data-bento-scheme="teal"], .dark [data-bento-scheme="teal"] {
+  --bento-p: #0f766e;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #133d3a;
+  --bento-p-clear: #5eead4;
+  --bento-p-ink: #ccfbf1;
+  --bento-p-dark: #0a2926;
+  --bento-p-tile: #094742;
+}
+.dark[data-bento-scheme="coral"], .dark [data-bento-scheme="coral"] {
+  --bento-p: #b83b09;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #4a2112;
+  --bento-p-clear: #fb923c;
+  --bento-p-ink: #ffedd5;
+  --bento-p-dark: #36160a;
+  --bento-p-tile: #782504;
+}
+.dark[data-bento-scheme="graphite"], .dark [data-bento-scheme="graphite"] {
+  --bento-p: #454c5e;
+  --bento-p-fg: #ffffff;
+  --bento-p-soft: #2a2f3d;
+  --bento-p-clear: #9ca3b5;
+  --bento-p-ink: #f1f5f9;
+  --bento-p-dark: #1d202a;
+  --bento-p-tile: #2c3140;
+}
+
+[data-bento-colors="1"] {
+  --bento-s: var(--bento-p-soft);
+  --bento-s-fg: var(--bento-p-ink);
+  --bento-s-soft: var(--bento-p-soft);
+  --bento-s-ink: var(--bento-p-ink);
+  --bento-t: var(--bento-ink);
+  --bento-t-fg: var(--bento-ink-fg);
+  --bento-t-soft: var(--bento-p-soft);
+}
+[data-bento-colors="2"] {
+  --bento-t: var(--bento-ink);
+  --bento-t-fg: var(--bento-ink-fg);
+  --bento-t-soft: var(--bento-p-soft);
+}
+[data-bento-colors="3"] {
+  /* Mantém as 3 cores ativas do esquema selecionado */
 }

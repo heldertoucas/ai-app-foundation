@@ -194,7 +194,16 @@
 
   // 7. Keyboard Shortcuts (Ctrl+K or / to search, Esc to close modal)
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && document.activeElement.tagName !== 'INPUT')) {
+    const active = document.activeElement;
+    const isEditable = Boolean(
+      active && (
+        active.tagName === 'INPUT' ||
+        active.tagName === 'TEXTAREA' ||
+        active.tagName === 'SELECT' ||
+        active.isContentEditable
+      )
+    );
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !isEditable)) {
       e.preventDefault();
       const searchDialog = document.getElementById('du-command-dialog');
       if (searchDialog) {

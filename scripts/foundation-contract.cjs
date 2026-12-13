@@ -72,11 +72,12 @@ else {
   for (const k of manifest.kits) if (!catalog.includes(`data-kit="${k.id}"`)) structureFinding(`catalog: missing data-kit="${k.id}"`);
 }
 
+const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 function tokens(css, selector) {
   const out = {};
   const escaped = selector.replace('.', '\\.');
   const re = new RegExp(`(^|[\\s,}])${escaped}\\s*\\{([^}]*)\\}`, 'g');
-  for (const block of css.matchAll(re)) for (const d of block[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim().replace(/\s+/g, ' ');
+  for (const block of stripComments(css).matchAll(re)) for (const d of block[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim().replace(/\s+/g, ' ');
   return out;
 }
 const coreDir = manifest.coreDir;
@@ -93,7 +94,6 @@ for (const selector of [':root', '.dark']) {
 }
 
 const coreFiles = ['tokens.css', 'du-components.css', 'vendor/shadcn-html.all.css'].map((f) => `${coreDir}/${f}`);
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const classNames = (css) => new Set([...stripComments(css).matchAll(/\.((?:ui|du)-[A-Za-z0-9_-]+)/g)].map((m) => m[1]));
 const coreClasses = new Set(coreFiles.flatMap((f) => [...classNames(read(f))]));
 const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;

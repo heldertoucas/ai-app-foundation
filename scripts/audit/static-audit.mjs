@@ -28,7 +28,7 @@ const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\
 function blocks(css, selector) {
   const out = {};
   const re = new RegExp(`(^|[\\s,}])${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`, 'g');
-  for (const m of css.matchAll(re)) for (const d of m[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim().replace(/\s+/g, ' ');
+  for (const m of stripComments(css).matchAll(re)) for (const d of m[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim().replace(/\s+/g, ' ');
   return out;
 }
 const g = read('app/globals.css'); const t = read(`${CORE}/tokens.css`);
